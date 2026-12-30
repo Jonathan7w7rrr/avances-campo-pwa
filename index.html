@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12443a"><meta name="description" content="Avances de actividades por lote, módulo y finca">
+<title>Avances de campo</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="brand-icon">▥</span><div><h1>Avances de campo</h1><small id="farmLabel">FINCA · DEMOSTRACIÓN</small></div></div><span id="connection" class="connection">Demo local</span></header>
+<main>
+<section id="recordPage">
+<div class="page-heading"><div><h2>Registro de avance</h2><p>Selecciona la actividad y el módulo.</p></div><label class="date-label">Fecha<input type="date" id="date"></label></div>
+<div class="panel controls">
+<label>Actividad <input id="activitySearch" type="search" placeholder="Buscar actividad…" autocomplete="off"><select id="activity"></select></label>
+<label>Módulo<select id="module"></select></label>
+<label>Pasada<div class="inline"><select id="pass"></select><button id="newPass" class="secondary small">+ Nueva</button></div></label>
+<label>Responsable<input id="responsible" placeholder="Nombre del responsable" maxlength="80"></label>
+</div>
+<div class="mode-panel">
+<div class="segmented" role="group" aria-label="Tipo de registro"><button data-mode="REAL" class="active">✓ Ejecutado</button><button data-mode="PLAN">◷ Proyectado</button><button data-mode="REPASO">↻ Repaso</button></div>
+<p id="modeHint"></p>
+</div>
+<div class="stats" id="stats"></div>
+<section class="panel lot-panel">
+<div class="lot-header"><div><h3 id="lotTitle">Lotes</h3><p id="lotSubtitle"></p></div><input id="lotSearch" type="search" placeholder="Buscar lote..." aria-label="Buscar lote"></div>
+<div class="filters"><button data-filter="all" class="active">Todos</button><button data-filter="pending">Pendientes</button><button data-filter="closed">Cerrados</button><button data-filter="planned">Proyectados</button></div>
+<div id="lotList"></div><div class="empty" id="empty" hidden>No hay lotes que coincidan.</div>
+</section>
+</section>
+<section id="summaryPage" hidden>
+<div class="page-heading"><div><h2>Resumen</h2><p id="summaryLabel"></p></div><button class="secondary" id="export">↓ CSV</button></div>
+<div class="stats" id="summaryStats"></div><div class="panel summary-panel"><h3>Avance por módulo</h3><p class="muted">Ejecutado acumulado y estimación al cierre de la fecha seleccionada.</p><div id="moduleSummary"></div></div>
+<div class="panel summary-panel"><h3>Movimientos recientes</h3><div id="history"></div></div>
+</section>
+<section id="settingsPage" hidden>
+<div class="page-heading"><div><h2>Configuración</h2><p>Conecta el catálogo y los registros a Google Sheets.</p></div></div>
+<div class="panel settings"><h3>Conexión</h3><p class="muted">La demostración no escribe en Google. Usa una hoja nueva de prueba y una implementación autorizada por tu empresa.</p>
+<label>URL de Apps Script<input id="endpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+<label>Clave de conexión<input id="token" type="password" autocomplete="off" placeholder="Clave generada por el administrador"></label>
+<div class="inline"><button id="connect" class="primary">Conectar y cargar</button><button id="sync" class="secondary">Sincronizar</button></div><p id="syncText" class="muted" role="status"></p>
+<hr><h3>Datos locales</h3><p id="cacheInfo"></p><button id="backup" class="secondary">Descargar respaldo JSON</button><p class="muted">Los registros pendientes permanecen en este dispositivo hasta que se confirme la recepción en Google Sheets. Evita borrar datos del navegador.</p>
+</div></section>
+</main>
+<nav class="bottom" aria-label="Navegación"><button data-page="record" class="active"><span>▤</span>Registrar</button><button data-page="summary"><span>▥</span>Resumen</button><button data-page="settings"><span>⚙</span>Ajustes</button></nav>
+<dialog id="partialDialog"><form id="partialForm"><h3 id="dialogTitle">Avance parcial</h3><p id="dialogInfo" class="muted"></p><label id="amountLabel">Hectáreas a avanzar<input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" required></label><div class="inline"><button type="button" id="cancelDialog" class="secondary">Cancelar</button><button type="submit" class="primary">Guardar</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>
